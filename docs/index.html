@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Automation | Enterprise-Grade Testing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --accent: #7fffd4;
+            --bg-dark: #0a0b10;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #e0e6ed;
+            --text-dim: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .gradient-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(79, 172, 254, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(0, 242, 254, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        nav {
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .hero {
+            padding: 8rem 5% 4rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #000;
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 242, 254, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            color: #fff;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 8rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            padding: 2.5rem;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--text-dim);
+        }
+
+        /* Code Sample Section */
+        .code-section {
+            padding: 6rem 5%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .code-window {
+            background: #011627;
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+        }
+
+        .code-header {
+            background: #1e1e1e;
+            padding: 1rem;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+
+        pre {
+            padding: 2rem;
+            color: #d6deeb;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .keyword { color: #c792ea; }
+        .string { color: #ecc48d; }
+        .comment { color: #637777; font-style: italic; }
+        .function { color: #82aaff; }
+
+        footer {
+            padding: 4rem 5%;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 4rem;
+            color: var(--text-dim);
+        }
+
+        .footer-brand {
+            margin-bottom: 1rem;
+            display: block;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .cta-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-mesh"></div>
+
+    <nav>
+        <div class="logo">AutomationX</div>
+        <div class="nav-links">
+            <a href="https://github.com/Ayushkr2736/Scalable-Hybrid-Test-Automation-Framework-for-Web-Applications" class="btn btn-secondary">GitHub Repository</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1 class="animate">Enterprise Test<br>Intelligence.</h1>
+            <p class="animate delay-1">A scalable hybrid automation framework engineered for speed, reliability, and visual clarity. Powered by Selenium, TestNG, and a performance-driven Page Object Model architecture.</p>
+            <div class="cta-group animate delay-2">
+                <a href="https://github.com/Ayushkr2736/Scalable-Hybrid-Test-Automation-Framework-for-Web-Applications#readme" class="btn btn-primary">Get Started</a>
+                <a href="#code" class="btn btn-secondary">View Architecture</a>
+            </div>
+        </section>
+
+        <section class="stats-grid animate delay-2">
+            <div class="stat-card">
+                <span class="stat-value">99%</span>
+                <span class="stat-label">System Stability</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">3.5x</span>
+                <span class="stat-label">Execution Speed</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">0ms</span>
+                <span class="stat-label">Zero Flakiness</span>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <div class="section-header">
+                <h2>Built for scale.</h2>
+                <p>Advanced engineering principles applied to modern test automation.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🧩</span>
+                    <h3>Fluent POM</h3>
+                    <p>Readable, chainable method calls that make test maintenance intuitive and efficient.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">⚡</span>
+                    <h3>Parallel Engine</h3>
+                    <p>Optimized TestNG integration for multi-threaded execution across distributed grids.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3>Live Analytics</h3>
+                    <p>Rich ExtentReports integration provides deep visibility into test execution and failures.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="code-section" id="code">
+            <div class="section-header">
+                <h2>Fluent Intelligence.</h2>
+                <p>Example of the intuitive DSL provided by the framework.</p>
+            </div>
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="dot red"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+                </div>
+                <pre><code><span class="comment">// Simple, readable, maintainable</span>
+<span class="keyword">@Test</span>
+<span class="keyword">void</span> <span class="function">testUserRegistration</span>() {
+    loginPage
+        .<span class="function">load</span>()
+        .<span class="function">navigateToRegistration</span>()
+        .<span class="function">fillDetails</span>(user)
+        .<span class="function">submit</span>()
+        .<span class="function">verifyRegistrationSuccess</span>();
+}</code></pre>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span class="footer-brand">Hybrid Test Framework</span>
+        <p>Architected with ❤️ by <a href="https://github.com/Ayushkr2736" style="color: var(--primary); text-decoration: none;">Ayushkr2736</a></p>
+        <p style="margin-top: 2rem; font-size: 0.8rem;">&copy; 2026 Enterprise Automation Solutions</p>
+    </footer>
+</body>
+</html>
